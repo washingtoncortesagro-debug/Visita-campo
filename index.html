@@ -104,7 +104,12 @@
   .foto-caption { font-size: 11px; color: var(--text-muted); text-align: center; padding: 3px 4px; font-family: -apple-system, sans-serif; }
   .btn-foto { width: 100%; padding: 11px; border: 1.5px dashed var(--verde); background: var(--verde-light); color: var(--verde-dark); border-radius: var(--radius-sm); font-size: 14px; cursor: pointer; font-family: -apple-system, sans-serif; text-align: center; }
   .btn-foto:active { opacity: 0.7; }
-  #foto-input { display: none; }
+  .foto-input { display: none; }
+  .foto-legenda { width:100%; border:none; border-top:1px solid var(--border); font-size:11px; padding:5px 6px; background:#fff; font-family:-apple-system,sans-serif; }
+  .foto-item { display:flex; flex-direction:column; border-radius: var(--radius-sm); overflow:hidden; border:1px solid var(--border); background:#fff; }
+  .foto-item .foto-thumb { border:none; border-radius:0; }
+  .btn-gps { padding:0 14px; border:1.5px solid var(--verde); background:var(--verde-light); border-radius:var(--radius-sm); font-size:18px; cursor:pointer; }
+  .editando-aviso { background:#FAEEDA; color:#854F0B; border:1px solid #EF9F27; border-radius:var(--radius-sm); padding:10px 12px; font-size:13px; margin:0 0 12px; font-family:-apple-system,sans-serif; display:flex; justify-content:space-between; align-items:center; gap:8px; }
 
   /* BOTÃO PRINCIPAL */
   .btn-main { width: 100%; padding: 15px; background: var(--verde); color: #fff; border: none; border-radius: var(--radius); font-size: 16px; font-weight: 600; cursor: pointer; font-family: -apple-system, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; letter-spacing: 0.01em; }
@@ -143,6 +148,105 @@
   .btn-pdf { width: 100%; padding: 15px; background: #1A4B8C; color: #fff; border: none; border-radius: var(--radius); font-size: 16px; font-weight: 600; cursor: pointer; font-family: -apple-system, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; letter-spacing: 0.01em; }
   .btn-pdf:active { background: #0F3470; }
 </style>
+<style id="laudo-css">
+  #laudo * { box-sizing:border-box; margin:0; padding:0; }
+  #laudo { font-family:'Inter',sans-serif; background:#f0f0f0; color:#1A2418; }
+  #laudo .page { max-width:720px; margin:0 auto; background:#fff; min-height:100vh; }
+  
+  /* CABEÇALHO */
+  #laudo .header { background:linear-gradient(135deg,#0F6E56 0%,#1D9E75 100%); padding:28px 32px 22px; }
+  #laudo .header-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; }
+  #laudo .header-title { color:#fff; font-size:22px; font-weight:700; letter-spacing:-0.3px; }
+  #laudo .header-subtitle { color:rgba(255,255,255,0.8); font-size:12px; margin-top:3px; text-transform:uppercase; letter-spacing:0.08em; }
+  #laudo .header-badge { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:#fff; font-size:11px; padding:4px 10px; border-radius:20px; white-space:nowrap; }
+  #laudo .header-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  #laudo .header-item { background:rgba(255,255,255,0.12); border-radius:8px; padding:10px 12px; }
+  #laudo .header-item-label { color:rgba(255,255,255,0.7); font-size:10px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:3px; }
+  #laudo .header-item-val { color:#fff; font-size:13px; font-weight:600; }
+
+  /* SEÇÕES */
+  #laudo .body { padding:24px 32px; }
+  #laudo .section { margin-bottom:20px; }
+  #laudo .section-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#0F6E56; margin-bottom:10px; display:flex; align-items:center; gap:6px; padding-bottom:6px; border-bottom:2px solid #EAF3DE; }
+  #laudo .section-icon { width:20px; height:20px; background:#EAF3DE; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12px; }
+
+  /* TABELA INFO */
+  #laudo .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #laudo .info-item { background:#F7F8F5; border-radius:8px; padding:10px 12px; border-left:3px solid #1D9E75; }
+  #laudo .info-label { font-size:10px; color:#5C6B58; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:2px; }
+  #laudo .info-val { font-size:13px; font-weight:600; color:#1A2418; }
+
+  /* STATUS CARDS */
+  #laudo .status-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #laudo .status-card { border-radius:8px; padding:12px 14px; border:1px solid #E2E6DE; }
+  #laudo .status-label { font-size:10px; color:#5C6B58; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px; }
+  #laudo .status-val { font-size:15px; font-weight:700; }
+  #laudo .status-verde { background:#EAF3DE; border-color:#97C459; }
+  #laudo .status-verde .status-val { color:#0F6E56; }
+  #laudo .status-amarelo { background:#FAEEDA; border-color:#EF9F27; }
+  #laudo .status-amarelo .status-val { color:#854F0B; }
+  #laudo .status-vermelho { background:#FCEBEB; border-color:#E24B4A; }
+  #laudo .status-vermelho .status-val { color:#A32D2D; }
+  #laudo .status-neutro { background:#F7F8F5; }
+  #laudo .status-neutro .status-val { color:#1A2418; }
+
+  /* PRAGAS */
+  #laudo .praga-tags { display:flex; flex-wrap:wrap; gap:6px; }
+  #laudo .praga-tag { background:#FAEEDA; color:#854F0B; border:1px solid #EF9F27; font-size:12px; padding:4px 10px; border-radius:20px; font-weight:500; }
+  #laudo .obs-box { background:#F7F8F5; border-radius:8px; padding:12px; border-left:3px solid #EF9F27; font-size:13px; color:#1A2418; line-height:1.6; margin-top:8px; }
+
+  /* TABELA RECOMENDAÇÕES */
+  #laudo table { width:100%; border-collapse:collapse; }
+  #laudo .rec-table tr:nth-child(even) td { background:#F7F8F5; }
+  #laudo .rec-table tr td:first-child { width:32px; text-align:center; }
+
+  /* PRÓXIMOS PASSOS */
+  #laudo .passos-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #laudo .passo-card { border-radius:8px; padding:12px 14px; }
+  #laudo .passo-card.verde { background:#EAF3DE; border:1px solid #97C459; }
+  #laudo .passo-card.azul { background:#E6F1FB; border:1px solid #7EB8F0; }
+  #laudo .passo-label { font-size:10px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px; font-weight:600; }
+  #laudo .passo-card.verde .passo-label { color:#0F6E56; }
+  #laudo .passo-card.azul .passo-label { color:#185FA5; }
+  #laudo .passo-val { font-size:13px; font-weight:600; color:#1A2418; }
+
+  /* RODAPÉ */
+  #laudo .footer { background:#1A2418; padding:18px 32px; display:flex; justify-content:space-between; align-items:center; }
+  #laudo .footer-name { color:#fff; font-size:14px; font-weight:600; }
+  #laudo .footer-title { color:rgba(255,255,255,0.6); font-size:11px; margin-top:2px; }
+  #laudo .footer-date { color:rgba(255,255,255,0.5); font-size:11px; text-align:right; }
+
+    
+  /* BOTÃO IMPRIMIR */
+  #laudo .print-bar { background:#185FA5; padding:12px 32px; display:flex; gap:10px; align-items:center; justify-content:center; }
+  #laudo .print-btn { background:#fff; color:#185FA5; border:none; padding:9px 20px; border-radius:20px; font-size:14px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; }
+  #laudo .share-btn { background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:9px 20px; border-radius:20px; font-size:14px; cursor:pointer; font-family:'Inter',sans-serif; }
+
+  #laudo { position:fixed; inset:0; z-index:99999; overflow:auto; -webkit-overflow-scrolling:touch; display:none; }
+  #laudo.aberto { display:block; }
+  #laudo .print-bar { position:sticky; top:0; z-index:2; flex-wrap:wrap; }
+  #laudo .voltar-btn { background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.5); padding:9px 20px; border-radius:20px; font-size:14px; cursor:pointer; }
+  #laudo, #laudo * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  #laudo .section, #laudo .status-card, #laudo .passo-card, #laudo .info-item, #laudo tr { break-inside:avoid; page-break-inside:avoid; }
+  #laudo .fotos-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  #laudo .foto-fig { break-inside:avoid; page-break-inside:avoid; border:1px solid #E2E6DE; border-radius:8px; overflow:hidden; background:#F7F8F5; }
+  #laudo .foto-fig img { display:block; width:100%; height:200px; object-fit:cover; }
+  #laudo .foto-fig figcaption { font-size:11px; padding:6px 8px; color:#1A2418; line-height:1.4; }
+  #laudo .assinaturas { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:28px; break-inside:avoid; }
+  #laudo .assinatura { text-align:center; }
+  #laudo .assinatura .linha { border-top:1px solid #1A2418; margin-bottom:6px; }
+  #laudo .ass-nome { font-size:12px; font-weight:600; }
+  #laudo .ass-info { font-size:10px; color:#5C6B58; }
+  #laudo .footer { break-inside:avoid; page-break-inside:avoid; }
+  @page { size:A4; margin:10mm; }
+  @media print {
+    body.imprimindo > *:not(#laudo) { display:none !important; }
+    body.imprimindo { background:#fff !important; }
+    #laudo { position:static; overflow:visible; background:#fff; }
+    #laudo .page { max-width:100%; min-height:0; }
+    #laudo .no-print { display:none !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -176,6 +280,11 @@
         <div class="field"><label>Fazenda / Sítio</label><input id="fazenda" type="text" placeholder="Ex: Faz. São Pedro"></div>
         <div class="field"><label>Cidade / Região</label><input id="cidade" type="text" placeholder="Ex: Patrocínio - MG"></div>
         <div class="field"><label>Data da visita</label><input id="data" type="date"></div>
+        <div class="field"><label>Telefone do produtor</label><input id="tel-produtor" type="tel" placeholder="Ex: (34) 99999-0000"></div>
+        <div class="field"><label>Talhão / Gleba</label><input id="talhao" type="text" placeholder="Ex: Talhão 3 - Baixada"></div>
+      </div>
+      <div class="field"><label>Coordenadas GPS</label>
+        <div style="display:flex;gap:8px"><input id="gps" type="text" placeholder="Toque em 📍 para capturar" style="flex:1"><button type="button" class="btn-gps" onclick="pegarGPS()">📍</button></div>
       </div>
     </div>
   </div>
@@ -186,6 +295,12 @@
       <div class="grid2">
         <div class="field"><label>Variedade(s)</label><input id="variedade" type="text" placeholder="Ex: Topázio, Arara"></div>
         <div class="field"><label>Área (ha)</label><input id="area" type="text" placeholder="Ex: 12 ha"></div>
+        <div class="field"><label>Idade da lavoura</label><input id="idade" type="text" placeholder="Ex: 6 anos"></div>
+        <div class="field"><label>Espaçamento</label><input id="espacamento" type="text" placeholder="Ex: 3,8 x 0,7 m"></div>
+        <div class="field"><label>Irrigação</label>
+          <select id="irrigacao"><option value="">Selecionar...</option><option>Sequeiro</option><option>Gotejamento</option><option>Pivô central</option><option>Aspersão / outro</option></select>
+        </div>
+        <div class="field"><label>Produtividade estimada</label><input id="produtividade" type="text" placeholder="Ex: 45 sc/ha"></div>
       </div>
       <div class="field"><label>Estágio fenológico</label>
         <select id="estagio">
@@ -222,6 +337,9 @@
           <button class="rpill" data-val="Deficiência severa" onclick="sel('nutri',this,'sel-r')">🔴 Severa</button>
         </div>
       </div>
+      <div class="field"><label>Umidade do solo / clima</label>
+        <select id="clima"><option value="">Selecionar...</option><option>Solo úmido, clima favorável</option><option>Solo seco / déficit hídrico</option><option>Excesso de chuva / encharcado</option><option>Calor excessivo</option><option>Pós-geada / dano de frio</option><option>Pós-granizo</option></select>
+      </div>
       <div class="field"><label>Observações nutricionais</label><textarea id="obs-nutri" placeholder="Ex: clorose internerval nas folhas novas, suspeita de deficiência de Mg..."></textarea></div>
     </div>
   </div>
@@ -239,6 +357,10 @@
         <label class="check-item"><input type="checkbox" value="Nematoides"> Nematoides</label>
         <label class="check-item"><input type="checkbox" value="Ácaro"> Ácaro</label>
         <label class="check-item"><input type="checkbox" value="Antracnose"> Antracnose</label>
+        <label class="check-item"><input type="checkbox" value="Mancha-aureolada"> Mancha-aureolada</label>
+        <label class="check-item"><input type="checkbox" value="Cochonilha"> Cochonilha</label>
+        <label class="check-item"><input type="checkbox" value="Cigarra"> Cigarra</label>
+        <label class="check-item"><input type="checkbox" value="Plantas daninhas"> Plantas daninhas</label>
       </div>
       <div class="field" style="margin-top:10px"><label>Nível de pressão / outros</label><textarea id="obs-pragas" placeholder="Ex: ferrugem com 15% de incidência no baixio..."></textarea></div>
     </div>
@@ -248,9 +370,13 @@
     <div class="card-header"><div class="card-header-icon">📸</div><div class="card-header-title">Fotos da Lavoura</div></div>
     <div class="card-body">
       <div class="foto-grid" id="foto-grid"></div>
-      <button class="btn-foto" onclick="document.getElementById('foto-input').click()">📷 Tirar foto / Adicionar da galeria</button>
-      <input type="file" id="foto-input" accept="image/*" multiple capture="environment" onchange="addFotos(this)">
-      <p style="font-size:11px;color:var(--text-hint);margin-top:6px;font-family:-apple-system,sans-serif;text-align:center">As fotos ficam salvas localmente no aparelho</p>
+      <div class="grid2">
+        <button type="button" class="btn-foto" onclick="document.getElementById('foto-camera').click()">📷 Tirar foto</button>
+        <button type="button" class="btn-foto" onclick="document.getElementById('foto-galeria').click()">🖼️ Da galeria</button>
+      </div>
+      <input type="file" id="foto-camera" class="foto-input" accept="image/*" capture="environment" onchange="addFotos(this)">
+      <input type="file" id="foto-galeria" class="foto-input" accept="image/*" multiple onchange="addFotos(this)">
+      <p style="font-size:11px;color:var(--text-hint);margin-top:6px;font-family:-apple-system,sans-serif;text-align:center">Até 12 fotos. Escreva uma legenda em cada uma, ela sai no laudo.</p>
     </div>
   </div>
 
@@ -279,7 +405,19 @@
     </div>
   </div>
 
-  <button class="btn-main" onclick="gerarRelatorio()">📤 Gerar relatório para WhatsApp</button>
+  <div class="card">
+    <div class="card-header"><div class="card-header-icon">🧑‍🌾</div><div class="card-header-title">Responsável Técnico (fica salvo)</div></div>
+    <div class="card-body">
+      <div class="grid2">
+        <div class="field"><label>Seu nome</label><input id="rt-nome" type="text" class="rt" placeholder="Washington Cortes"></div>
+        <div class="field"><label>CREA</label><input id="rt-crea" type="text" class="rt" placeholder="Ex: CREA-MG 000000/D"></div>
+        <div class="field"><label>Telefone</label><input id="rt-tel" type="tel" class="rt" placeholder="Ex: (34) 99999-0000"></div>
+        <div class="field"><label>Empresa</label><input id="rt-empresa" type="text" class="rt" placeholder="Valoriza Agro"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-main" onclick="gerarRelatorio()">📤 Gerar relatório</button>
 </div>
 
 <!-- ===== ABA PREVIEW ===== -->
@@ -301,7 +439,7 @@
 <script>
 // ---- STATE ----
 const ratings = {};
-const fotos = []; // {dataUrl, name}
+const fotos = []; // {dataUrl, legenda}
 let deferredInstall = null;
 
 // ---- TABS ----
@@ -332,133 +470,230 @@ function getPragas() {
   return Array.from(document.querySelectorAll('#pragas-checks input:checked')).map(i => i.value);
 }
 
-// ---- FOTOS ----
-function addFotos(input) {
-  Array.from(input.files).forEach(file => {
-    if (fotos.length >= 9) { toast('Máximo de 9 fotos'); return; }
-    const reader = new FileReader();
-    reader.onload = e => {
-      fotos.push({ dataUrl: e.target.result, name: file.name });
-      renderFotos();
-    };
-    reader.readAsDataURL(file);
+// ---- CAMPOS ----
+const CAMPOS = ['produtor','fazenda','cidade','data','tel-produtor','talhao','gps','variedade','area','idade','espacamento','irrigacao','produtividade','estagio','clima','obs-nutri','obs-pragas','recomendacoes','produtos','proxima','urgencia','obs-final'];
+let editandoId = null; // id da visita sendo editada
+
+// ---- RESPONSÁVEL TÉCNICO (salvo no aparelho) ----
+const RT_PADRAO = { 'rt-nome':'Washington Cortes', 'rt-crea':'', 'rt-tel':'', 'rt-empresa':'Valoriza Agro' };
+function getRT() {
+  let rt = {};
+  try { rt = JSON.parse(localStorage.getItem('rt') || '{}'); } catch(e) {}
+  return Object.assign({}, RT_PADRAO, rt);
+}
+(function initRT() {
+  const rt = getRT();
+  document.querySelectorAll('.rt').forEach(el => {
+    el.value = rt[el.id] || '';
+    el.addEventListener('input', () => {
+      const atual = getRT(); atual[el.id] = el.value.trim();
+      try { localStorage.setItem('rt', JSON.stringify(atual)); } catch(e) {}
+    });
   });
-  input.value = '';
+})();
+
+// ---- GPS ----
+function pegarGPS() {
+  if (!navigator.geolocation) { toast('GPS não disponível neste aparelho'); return; }
+  toast('📍 Buscando localização...');
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude, longitude, accuracy } = pos.coords;
+    document.getElementById('gps').value = latitude.toFixed(6) + ', ' + longitude.toFixed(6);
+    toast('✅ Localização capturada (±' + Math.round(accuracy) + ' m)');
+  }, err => {
+    toast(err.code === 1 ? '⚠️ Permita o acesso à localização' : '⚠️ Não foi possível pegar o GPS');
+  }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
 }
 
+// ---- BANCO DE FOTOS (IndexedDB, aguenta muito mais que o localStorage) ----
+function abrirDB() {
+  return new Promise((ok, erro) => {
+    const req = indexedDB.open('diag-campo', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('fotos');
+    req.onsuccess = () => ok(req.result);
+    req.onerror = () => erro(req.error);
+  });
+}
+async function salvarFotosDB(id, lista) {
+  try {
+    const db = await abrirDB();
+    await new Promise((ok, erro) => {
+      const tx = db.transaction('fotos', 'readwrite');
+      tx.objectStore('fotos').put(lista, id);
+      tx.oncomplete = ok; tx.onerror = () => erro(tx.error);
+    });
+  } catch(e) { toast('⚠️ Não foi possível salvar as fotos'); }
+}
+async function lerFotosDB(id) {
+  try {
+    const db = await abrirDB();
+    return await new Promise(ok => {
+      const req = db.transaction('fotos').objectStore('fotos').get(id);
+      req.onsuccess = () => ok(req.result || []);
+      req.onerror = () => ok([]);
+    });
+  } catch(e) { return []; }
+}
+async function apagarFotosDB(id) {
+  try { const db = await abrirDB(); db.transaction('fotos','readwrite').objectStore('fotos').delete(id); } catch(e) {}
+}
+
+// ---- FOTOS ----
+const MAX_FOTOS = 12;
+function reduzirFoto(file) {
+  // Reduz para no máximo 1600 px e JPEG 80%: foto de 5 MB vira ~300 KB
+  return new Promise((ok, erro) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 1600;
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if (w > max || h > max) { const r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); erro(); };
+    img.src = url;
+  });
+}
+async function addFotos(input) {
+  const arquivos = Array.from(input.files);
+  input.value = '';
+  if (!arquivos.length) return;
+  let erros = 0;
+  for (const file of arquivos) {
+    if (fotos.length >= MAX_FOTOS) { toast('Máximo de ' + MAX_FOTOS + ' fotos'); break; }
+    try { fotos.push({ dataUrl: await reduzirFoto(file), legenda: '' }); }
+    catch(e) { erros++; }
+    renderFotos();
+  }
+  if (erros) toast('⚠️ ' + erros + ' foto(s) em formato não suportado. Tente salvar como JPG.');
+}
 function renderFotos() {
   const grid = document.getElementById('foto-grid');
   grid.innerHTML = fotos.map((f, i) => `
-    <div class="foto-thumb">
-      <img src="${f.dataUrl}" alt="foto ${i+1}">
-      <button class="foto-del" onclick="delFoto(${i})">×</button>
-      <div class="foto-caption">Foto ${i+1}</div>
+    <div class="foto-item">
+      <div class="foto-thumb">
+        <img src="${f.dataUrl}" alt="foto ${i+1}">
+        <button type="button" class="foto-del" onclick="delFoto(${i})">×</button>
+      </div>
+      <input class="foto-legenda" placeholder="Legenda da foto ${i+1}" value="${escHtml(f.legenda || '')}" oninput="fotos[${i}].legenda=this.value">
     </div>
   `).join('');
 }
-
 function delFoto(i) { fotos.splice(i, 1); renderFotos(); }
 
-// ---- UTILS ----
 function v(id) { return (document.getElementById(id)?.value || '').trim(); }
 
 function toast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
 // ---- GERAR RELATÓRIO ----
-function gerarRelatorio() {
-  const produtor = v('produtor') || 'Produtor';
-  const fazenda = v('fazenda');
-  const cidade = v('cidade');
-  const rawData = v('data');
-  const data = rawData ? new Date(rawData + 'T12:00:00').toLocaleDateString('pt-BR') : new Date().toLocaleDateString('pt-BR');
-  const variedade = v('variedade');
-  const area = v('area');
-  const estagio = v('estagio');
-  const vigor = ratings['vigor'] || '—';
-  const nutri = ratings['nutri'] || '—';
-  const obsNutri = v('obs-nutri');
-  const pragas = getPragas();
-  const obsPragas = v('obs-pragas');
-  const recomendacoes = v('recomendacoes');
-  const produtos = v('produtos');
-  const proxima = v('proxima');
-  const urgencia = v('urgencia');
-  const obsFinal = v('obs-final');
-
+function montarTexto(d) {
+  const rt = d.rt || getRT();
   let txt = '';
   txt += `☕ *RELATÓRIO DE VISITA TÉCNICA — CAFÉ*\n`;
   txt += `━━━━━━━━━━━━━━━━━━━\n\n`;
-  txt += `👤 *Produtor:* ${produtor}\n`;
-  if (fazenda) txt += `🏡 *Propriedade:* ${fazenda}\n`;
-  if (cidade) txt += `📍 *Localização:* ${cidade}\n`;
-  txt += `📅 *Data:* ${data}\n\n`;
+  txt += `👤 *Produtor:* ${d.produtor}\n`;
+  if (d.fazenda) txt += `🏡 *Propriedade:* ${d.fazenda}\n`;
+  if (d.talhao) txt += `🗺️ *Talhão:* ${d.talhao}\n`;
+  if (d.cidade) txt += `📍 *Localização:* ${d.cidade}\n`;
+  if (d.gps) txt += `🛰️ *GPS:* https://maps.google.com/?q=${encodeURIComponent(d.gps)}\n`;
+  txt += `📅 *Data:* ${d.data}\n\n`;
 
-  if (variedade || area || estagio) {
+  const lav = [['Variedade(s)', d.variedade], ['Área', d.area], ['Idade', d.idade], ['Espaçamento', d.espacamento], ['Irrigação', d.irrigacao], ['Fenologia', d.estagio], ['Produtividade estimada', d.produtividade]].filter(x => x[1]);
+  if (lav.length) {
     txt += `🌿 *LAVOURA*\n`;
-    if (variedade) txt += `• Variedade(s): ${variedade}\n`;
-    if (area) txt += `• Área: ${area}\n`;
-    if (estagio) txt += `• Fenologia: ${estagio}\n`;
+    lav.forEach(([k, val]) => txt += `• ${k}: ${val}\n`);
     txt += `\n`;
   }
 
   txt += `📊 *ESTADO GERAL*\n`;
-  txt += `• Vigor: ${vigor}\n`;
-  txt += `• Nutrição: ${nutri}\n`;
-  if (obsNutri) txt += `• Obs.: ${obsNutri}\n`;
+  txt += `• Vigor: ${d.vigor}\n`;
+  txt += `• Nutrição: ${d.nutri}\n`;
+  if (d.clima) txt += `• Solo/clima: ${d.clima}\n`;
+  if (d.obsNutri) txt += `• Obs.: ${d.obsNutri}\n`;
   txt += `\n`;
 
-  if (pragas.length > 0 || obsPragas) {
+  if (d.pragas.length > 0 || d.obsPragas) {
     txt += `🔍 *FITOSSANIDADE*\n`;
-    if (pragas.length > 0) txt += `• Identificado: ${pragas.join(', ')}\n`;
-    if (obsPragas) txt += `• Detalhe: ${obsPragas}\n`;
+    if (d.pragas.length > 0) txt += `• Identificado: ${d.pragas.join(', ')}\n`;
+    if (d.obsPragas) txt += `• Detalhe: ${d.obsPragas}\n`;
     txt += `\n`;
   }
-
-  if (recomendacoes) {
+  if (d.recomendacoes) {
     txt += `✅ *RECOMENDAÇÕES TÉCNICAS*\n`;
-    recomendacoes.split('\n').filter(l => l.trim()).forEach((r, i) => { txt += `${i+1}. ${r.trim()}\n`; });
+    d.recomendacoes.split('\n').filter(l => l.trim()).forEach((r, i) => { txt += `${i+1}. ${r.trim()}\n`; });
     txt += `\n`;
   }
-
-  if (produtos) {
+  if (d.produtos) {
     txt += `📦 *PRODUTOS SUGERIDOS*\n`;
-    produtos.split('\n').filter(l => l.trim()).forEach(p => { txt += `• ${p.trim()}\n`; });
+    d.produtos.split('\n').filter(l => l.trim()).forEach(p => { txt += `• ${p.trim()}\n`; });
     txt += `\n`;
   }
-
-  txt += `📌 *PRÓXIMOS PASSOS*\n`;
-  if (proxima) txt += `• Próxima visita: ${proxima}\n`;
-  if (urgencia) txt += `• Ação até: ${urgencia}\n`;
-  if (obsFinal) txt += `\n💬 ${obsFinal}\n`;
+  if (d.proxima || d.urgencia || d.obsFinal) {
+    txt += `📌 *PRÓXIMOS PASSOS*\n`;
+    if (d.proxima) txt += `• Próxima visita: ${d.proxima}\n`;
+    if (d.urgencia) txt += `• Ação até: ${d.urgencia}\n`;
+    if (d.obsFinal) txt += `\n💬 ${d.obsFinal}\n`;
+  }
   txt += `\n━━━━━━━━━━━━━━━━━━━\n`;
-  txt += `_Relatório gerado por Washington Cortes — Agrônomo · Valoriza Agro_`;
+  txt += `_${rt['rt-nome'] || ''}${rt['rt-crea'] ? ' · ' + rt['rt-crea'] : ''}${rt['rt-empresa'] ? ' · ' + rt['rt-empresa'] : ''}_`;
+  if (rt['rt-tel']) txt += `\n_📞 ${rt['rt-tel']}_`;
+  return txt;
+}
 
-  // Salvar no histórico
-  const dadosRelatorio = {produtor, fazenda, cidade, data, variedade, area, estagio, vigor, nutri, obsNutri, pragas, obsPragas, recomendacoes, produtos, proxima, urgencia, obsFinal, txt};
-  window._ultimoRelatorio = dadosRelatorio;
-  salvarHistorico(Object.assign({}, dadosRelatorio, {fotos: fotos.map(f=>f.dataUrl), timestamp: Date.now()}));
+async function gerarRelatorio() {
+  const rawData = v('data');
+  const d = {
+    produtor: v('produtor') || 'Produtor', fazenda: v('fazenda'), cidade: v('cidade'),
+    data: rawData ? new Date(rawData + 'T12:00:00').toLocaleDateString('pt-BR') : new Date().toLocaleDateString('pt-BR'),
+    dataISO: rawData,
+    telProdutor: v('tel-produtor'), talhao: v('talhao'), gps: v('gps'),
+    variedade: v('variedade'), area: v('area'), idade: v('idade'), espacamento: v('espacamento'),
+    irrigacao: v('irrigacao'), produtividade: v('produtividade'), estagio: v('estagio'), clima: v('clima'),
+    vigor: ratings['vigor'] || '—', nutri: ratings['nutri'] || '—', obsNutri: v('obs-nutri'),
+    pragas: getPragas(), obsPragas: v('obs-pragas'), recomendacoes: v('recomendacoes'), produtos: v('produtos'),
+    proxima: v('proxima'), urgencia: v('urgencia'), obsFinal: v('obs-final'),
+    rt: getRT()
+  };
+  d.id = editandoId || ('v' + Date.now());
+  d.timestamp = Date.now();
+  d.nFotos = fotos.length;
+  d.txt = montarTexto(d);
 
-  // Mostrar preview
+  const fotosCopia = fotos.map(f => ({ dataUrl: f.dataUrl, legenda: (f.legenda || '').trim() }));
+  await salvarFotosDB(d.id, fotosCopia);
+  salvarHistorico(d);
+  const eraEdicao = !!editandoId;
+  setEditando(null);
+
+  window._ultimoRelatorio = Object.assign({}, d, { fotos: fotosCopia });
+  mostrarPreview(d, fotosCopia);
+  toast(eraEdicao ? '✅ Relatório atualizado!' : '✅ Relatório gerado e salvo!');
+}
+
+function mostrarPreview(d, listaFotos) {
   const container = document.getElementById('preview-content');
   container.innerHTML = `
-    <div class="preview-box" id="preview-txt">${escHtml(txt)}</div>
-    <p style="font-size:12px;color:var(--text-hint);font-family:-apple-system,sans-serif;margin:8px 0 12px;text-align:center">${fotos.length > 0 ? `📸 ${fotos.length} foto(s) salva(s) — envie separadamente` : 'Nenhuma foto adicionada'}</p>
-    <button class="btn-main" onclick="copiarTexto()">📋 Copiar para WhatsApp</button>
-    <button class="btn-pdf" onclick="gerarPDF()">📄 Gerar Laudo PDF</button>
+    <div class="preview-box" id="preview-txt">${escHtml(d.txt)}</div>
+    ${listaFotos.length ? `<div class="foto-grid" style="margin:10px 0">${listaFotos.map((f,j)=>`<div class="foto-thumb"><img src="${f.dataUrl}" alt="foto ${j+1}"></div>`).join('')}</div>` : ''}
+    <p style="font-size:12px;color:var(--text-hint);font-family:-apple-system,sans-serif;margin:8px 0 12px;text-align:center">${listaFotos.length > 0 ? `📸 ${listaFotos.length} foto(s) incluída(s) no laudo PDF` : 'Nenhuma foto adicionada'}</p>
+    <button class="btn-pdf" onclick="gerarPDF()">📄 Gerar Laudo PDF (com fotos)</button>
+    <button class="btn-main" onclick="copiarTexto()">📋 Copiar texto para WhatsApp</button>
     <button class="btn-secondary" onclick="compartilhar()">📤 Compartilhar texto</button>
   `;
-
   showTab('preview');
-  toast('✅ Relatório gerado e salvo!');
 }
 
 function escHtml(str) {
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 function copiarTexto() {
@@ -488,80 +723,126 @@ function getHist() {
   try { return JSON.parse(localStorage.getItem('visitas') || '[]'); } catch(e) { return []; }
 }
 function setHist(h) {
-  try { localStorage.setItem('visitas', JSON.stringify(h)); } catch(e) {}
+  try { localStorage.setItem('visitas', JSON.stringify(h)); } catch(e) { toast('⚠️ Memória cheia, apague visitas antigas'); }
 }
-
 function salvarHistorico(dados) {
-  try {
-    const hist = getHist();
-    const dadosSem = Object.assign({}, dados, {fotos: []});
-    hist.unshift(dadosSem);
-    if (hist.length > 50) hist.pop();
-    setHist(hist);
-  } catch(e) {}
+  const hist = getHist();
+  const sem = Object.assign({}, dados); delete sem.fotos;
+  const idx = hist.findIndex(h => h.id === sem.id);
+  if (idx >= 0) hist.splice(idx, 1);
+  hist.unshift(sem);
+  while (hist.length > 100) { const velho = hist.pop(); if (velho.id) apagarFotosDB(velho.id); }
+  setHist(hist);
 }
 
 function renderHistorico() {
   const hist = getHist();
   const container = document.getElementById('hist-list');
+  const busca = `<input id="hist-busca" type="search" placeholder="🔎 Buscar produtor ou fazenda" value="${escHtml(window._busca||'')}" oninput="window._busca=this.value;renderHistorico();this.focus()" style="width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:15px;margin-bottom:10px">`;
   if (hist.length === 0) {
     container.innerHTML = '<div class="hist-empty">📋 Nenhuma visita registrada ainda.<br>Gere seu primeiro relatório!</div>';
     return;
   }
-  container.innerHTML = hist.map((v, i) => `
+  const termo = (window._busca || '').toLowerCase();
+  const lista = hist.map((h, i) => ({h, i})).filter(({h}) => !termo || ((h.produtor||'') + ' ' + (h.fazenda||'') + ' ' + (h.cidade||'')).toLowerCase().includes(termo));
+  container.innerHTML = busca + lista.map(({h, i}) => `
     <div class="hist-card">
       <div class="hist-header">
         <div>
-          <div class="hist-name">${escHtml(v.produtor || '—')}</div>
-          <div class="hist-fazenda">${escHtml(v.fazenda || '')} ${v.cidade ? '· ' + escHtml(v.cidade) : ''}</div>
-          <div class="hist-date">📅 ${v.data || '—'} ${v.estagio ? '· ' + v.estagio : ''}</div>
+          <div class="hist-name">${escHtml(h.produtor || '—')}</div>
+          <div class="hist-fazenda">${escHtml(h.fazenda || '')} ${h.cidade ? '· ' + escHtml(h.cidade) : ''}</div>
+          <div class="hist-date">📅 ${escHtml(h.data || '—')} ${h.estagio ? '· ' + escHtml(h.estagio) : ''} ${h.nFotos ? '· 📸 ' + h.nFotos : ''}</div>
         </div>
         <div class="hist-actions">
           <button class="hist-btn primary" onclick="verRelatorio(${i})">Ver</button>
+          <button class="hist-btn" onclick="editarVisita(${i})">Editar</button>
           <button class="hist-btn danger" onclick="delVisita(${i})">✕</button>
         </div>
       </div>
-      ${v.pragas && v.pragas.length > 0 ? `<div class="hist-pragas">${v.pragas.map(p=>`<span class="hist-tag">${p}</span>`).join('')}</div>` : ''}
+      ${h.pragas && h.pragas.length > 0 ? `<div class="hist-pragas">${h.pragas.map(p=>`<span class="hist-tag">${escHtml(p)}</span>`).join('')}</div>` : ''}
     </div>
   `).join('');
 }
 
-function verRelatorio(i) {
-  const hist = getHist();
-  const v = hist[i];
-  const container = document.getElementById('preview-content');
-  container.innerHTML = `
-    <div class="preview-box" id="preview-txt">${escHtml(v.txt)}</div>
-    ${v.fotos && v.fotos.length > 0 ? `<div class="foto-grid" style="margin:10px 0">${v.fotos.map((f,j)=>`<div class="foto-thumb"><img src="${f}" alt="foto ${j+1}"></div>`).join('')}</div>` : ''}
-    <button class="btn-main" onclick="copiarTexto()">📋 Copiar para WhatsApp</button>
-    <button class="btn-pdf" onclick="gerarPDF()">📄 Gerar Laudo PDF</button>
-    <button class="btn-secondary" onclick="compartilhar()">📤 Compartilhar texto</button>
-  `;
-  showTab('preview');
+async function verRelatorio(i) {
+  const h = getHist()[i];
+  if (!h) return;
+  const listaFotos = h.id ? await lerFotosDB(h.id) : [];
+  window._ultimoRelatorio = Object.assign({}, h, { fotos: listaFotos });
+  mostrarPreview(h, listaFotos);
 }
 
-function delVisita(i) {
+function setEditando(id) {
+  editandoId = id;
+  let aviso = document.getElementById('aviso-edicao');
+  if (!id) { if (aviso) aviso.remove(); return; }
+  if (!aviso) {
+    aviso = document.createElement('div'); aviso.id = 'aviso-edicao'; aviso.className = 'editando-aviso';
+    document.getElementById('screen-form').prepend(aviso);
+  }
+  aviso.innerHTML = '<span>✏️ Editando uma visita salva. Ao gerar, ela será atualizada.</span><button class="hist-btn" onclick="limparFormulario()">Cancelar</button>';
+}
+
+async function editarVisita(i) {
+  const h = getHist()[i];
+  if (!h) return;
+  limparFormulario(true);
+  const mapa = { 'tel-produtor':'telProdutor', 'obs-nutri':'obsNutri', 'obs-pragas':'obsPragas', 'obs-final':'obsFinal' };
+  CAMPOS.forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    const chave = mapa[id] || id;
+    if (id === 'data') el.value = h.dataISO || '';
+    else if (id === 'produtor' && h.produtor === 'Produtor') el.value = '';
+    else el.value = h[chave] || '';
+  });
+  ['vigor','nutri'].forEach(g => {
+    const val = h[g];
+    document.querySelectorAll('#r-' + g + ' .rpill').forEach(b => {
+      if (b.getAttribute('data-val') === val) b.click();
+    });
+  });
+  document.querySelectorAll('#pragas-checks input').forEach(inp => {
+    inp.checked = (h.pragas || []).includes(inp.value);
+    inp.closest('.check-item').classList.toggle('checked', inp.checked);
+  });
+  const lista = h.id ? await lerFotosDB(h.id) : [];
+  fotos.length = 0; lista.forEach(f => fotos.push({ dataUrl: f.dataUrl, legenda: f.legenda || '' }));
+  renderFotos();
+  if (!h.id) { h.id = 'v' + (h.timestamp || Date.now()); }
+  setEditando(h.id);
+  // garante que o registro antigo (sem id) seja substituído
+  const hist = getHist(); hist[i] = h; setHist(hist);
+  showTab('form');
+  window.scrollTo(0, 0);
+}
+
+async function delVisita(i) {
   if (!confirm('Excluir esta visita?')) return;
   const hist = getHist();
-  hist.splice(i, 1);
+  const [removida] = hist.splice(i, 1);
   setHist(hist);
+  if (removida && removida.id) {
+    await apagarFotosDB(removida.id);
+    if (editandoId === removida.id) setEditando(null);
+  }
   renderHistorico();
   toast('Visita removida');
 }
 
 // ---- NOVA VISITA ----
-function novaVisita() {
-  if (!confirm('Limpar formulário para nova visita?')) return;
-  ['produtor','fazenda','cidade','data','variedade','area','estagio','obs-nutri','obs-pragas','recomendacoes','produtos','proxima','urgencia','obs-final'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
+function limparFormulario(silencioso) {
+  CAMPOS.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  document.getElementById('data').value = hojeISO();
   document.querySelectorAll('.rpill').forEach(b => b.className = 'rpill');
   document.querySelectorAll('.check-item').forEach(l => { l.classList.remove('checked'); l.querySelector('input').checked = false; });
   Object.keys(ratings).forEach(k => delete ratings[k]);
   fotos.length = 0; renderFotos();
-  showTab('form');
-  window.scrollTo(0, 0);
+  setEditando(null);
+  if (!silencioso) { showTab('form'); window.scrollTo(0, 0); }
+}
+function novaVisita() {
+  if (!confirm('Limpar formulário para nova visita?')) return;
+  limparFormulario();
 }
 
 // ---- PWA INSTALL ----
@@ -580,8 +861,9 @@ function installApp() {
   });
 }
 
-// Definir data padrão hoje
-document.getElementById('data').valueAsDate = new Date();
+// Definir data padrão hoje (no fuso do aparelho)
+function hojeISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+document.getElementById('data').value = hojeISO();
 
 // Manifest inline via Blob
 const manifest = {
@@ -601,22 +883,9 @@ const manifest = {
 const blob = new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'});
 document.getElementById('manifest-placeholder').href = URL.createObjectURL(blob);
 
-// Service Worker para offline
-if ('serviceWorker' in navigator) {
-  const swCode = `
-    const CACHE = 'visita-cafe-v1';
-    self.addEventListener('install', e => {
-      self.skipWaiting();
-    });
-    self.addEventListener('fetch', e => {
-      e.respondWith(
-        caches.match(e.request).then(r => r || fetch(e.request).catch(() => new Response('Offline', {status: 503})))
-      );
-    });
-  `;
-  const swBlob = new Blob([swCode], {type: 'application/javascript'});
-  const swUrl = URL.createObjectURL(swBlob);
-  navigator.serviceWorker.register(swUrl).catch(()=>{});
+// Service Worker para offline (arquivo sw.js na mesma pasta do index.html)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 
 // ---- GERAR PDF ----
@@ -625,7 +894,22 @@ function gerarPDF() {
   const dados = window._ultimoRelatorio;
   if (!dados) { toast('Gere o relatório primeiro'); return; }
 
-  const d = dados;
+  const esc = x => (x==null ? x : String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+  const d = {};
+  for (const k in dados) {
+    if (k === 'fotos' || k === 'rt') continue;
+    d[k] = Array.isArray(dados[k]) ? dados[k].map(esc) : esc(dados[k]);
+  }
+  const rtRaw = dados.rt || getRT();
+  const rt = {}; for (const k in rtRaw) rt[k] = esc(rtRaw[k]);
+  const listaFotos = dados.fotos || [];
+  const fotosHTML = listaFotos.length ? `
+    <div class="section fotos-section">
+      <div class="section-title"><div class="section-icon">📸</div> Registro Fotográfico</div>
+      <div class="fotos-grid">${listaFotos.map((f,i)=>`<figure class="foto-fig"><img src="${f.dataUrl}" alt="Foto ${i+1}"><figcaption><strong>Foto ${i+1}.</strong> ${esc(f.legenda||'')}</figcaption></figure>`).join('')}</div>
+    </div>` : '';
+  const infoItem = (rot, val) => val ? `<div class="info-item"><div class="info-label">${rot}</div><div class="info-val">${val}</div></div>` : '';
+  const gpsLink = d.gps ? `<a href="https://maps.google.com/?q=${encodeURIComponent(dados.gps)}" style="color:#0F6E56">${d.gps}</a>` : '';
   const dataFmt = d.data || new Date().toLocaleDateString('pt-BR');
 
   // Status colorido
@@ -652,100 +936,11 @@ function gerarPDF() {
     ? d.produtos.split('\n').filter(l=>l.trim()).map(p=>`<tr><td style="padding:6px 10px;font-size:13px">• ${p.trim()}</td></tr>`).join('')
     : '<tr><td style="padding:6px 10px;color:#888;font-size:13px">Nenhum produto registrado</td></tr>';
 
-  const html = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laudo Técnico — ${d.produtor}</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Inter',sans-serif; background:#f0f0f0; color:#1A2418; }
-  .page { max-width:720px; margin:0 auto; background:#fff; min-height:100vh; }
-  
-  /* CABEÇALHO */
-  .header { background:linear-gradient(135deg,#0F6E56 0%,#1D9E75 100%); padding:28px 32px 22px; }
-  .header-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; }
-  .header-title { color:#fff; font-size:22px; font-weight:700; letter-spacing:-0.3px; }
-  .header-subtitle { color:rgba(255,255,255,0.8); font-size:12px; margin-top:3px; text-transform:uppercase; letter-spacing:0.08em; }
-  .header-badge { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:#fff; font-size:11px; padding:4px 10px; border-radius:20px; white-space:nowrap; }
-  .header-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
-  .header-item { background:rgba(255,255,255,0.12); border-radius:8px; padding:10px 12px; }
-  .header-item-label { color:rgba(255,255,255,0.7); font-size:10px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:3px; }
-  .header-item-val { color:#fff; font-size:13px; font-weight:600; }
-
-  /* SEÇÕES */
-  .body { padding:24px 32px; }
-  .section { margin-bottom:20px; }
-  .section-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#0F6E56; margin-bottom:10px; display:flex; align-items:center; gap:6px; padding-bottom:6px; border-bottom:2px solid #EAF3DE; }
-  .section-icon { width:20px; height:20px; background:#EAF3DE; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12px; }
-
-  /* TABELA INFO */
-  .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .info-item { background:#F7F8F5; border-radius:8px; padding:10px 12px; border-left:3px solid #1D9E75; }
-  .info-label { font-size:10px; color:#5C6B58; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:2px; }
-  .info-val { font-size:13px; font-weight:600; color:#1A2418; }
-
-  /* STATUS CARDS */
-  .status-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .status-card { border-radius:8px; padding:12px 14px; border:1px solid #E2E6DE; }
-  .status-label { font-size:10px; color:#5C6B58; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px; }
-  .status-val { font-size:15px; font-weight:700; }
-  .status-verde { background:#EAF3DE; border-color:#97C459; }
-  .status-verde .status-val { color:#0F6E56; }
-  .status-amarelo { background:#FAEEDA; border-color:#EF9F27; }
-  .status-amarelo .status-val { color:#854F0B; }
-  .status-vermelho { background:#FCEBEB; border-color:#E24B4A; }
-  .status-vermelho .status-val { color:#A32D2D; }
-  .status-neutro { background:#F7F8F5; }
-  .status-neutro .status-val { color:#1A2418; }
-
-  /* PRAGAS */
-  .praga-tags { display:flex; flex-wrap:wrap; gap:6px; }
-  .praga-tag { background:#FAEEDA; color:#854F0B; border:1px solid #EF9F27; font-size:12px; padding:4px 10px; border-radius:20px; font-weight:500; }
-  .obs-box { background:#F7F8F5; border-radius:8px; padding:12px; border-left:3px solid #EF9F27; font-size:13px; color:#1A2418; line-height:1.6; margin-top:8px; }
-
-  /* TABELA RECOMENDAÇÕES */
-  table { width:100%; border-collapse:collapse; }
-  .rec-table tr:nth-child(even) td { background:#F7F8F5; }
-  .rec-table tr td:first-child { width:32px; text-align:center; }
-
-  /* PRÓXIMOS PASSOS */
-  .passos-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .passo-card { border-radius:8px; padding:12px 14px; }
-  .passo-card.verde { background:#EAF3DE; border:1px solid #97C459; }
-  .passo-card.azul { background:#E6F1FB; border:1px solid #7EB8F0; }
-  .passo-label { font-size:10px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px; font-weight:600; }
-  .passo-card.verde .passo-label { color:#0F6E56; }
-  .passo-card.azul .passo-label { color:#185FA5; }
-  .passo-val { font-size:13px; font-weight:600; color:#1A2418; }
-
-  /* RODAPÉ */
-  .footer { background:#1A2418; padding:18px 32px; display:flex; justify-content:space-between; align-items:center; }
-  .footer-name { color:#fff; font-size:14px; font-weight:600; }
-  .footer-title { color:rgba(255,255,255,0.6); font-size:11px; margin-top:2px; }
-  .footer-date { color:rgba(255,255,255,0.5); font-size:11px; text-align:right; }
-
-  /* PRINT */
-  @media print {
-    body { background:#fff; }
-    .page { max-width:100%; }
-    .no-print { display:none !important; }
-  }
-  
-  /* BOTÃO IMPRIMIR */
-  .print-bar { background:#185FA5; padding:12px 32px; display:flex; gap:10px; align-items:center; justify-content:center; }
-  .print-btn { background:#fff; color:#185FA5; border:none; padding:9px 20px; border-radius:20px; font-size:14px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; }
-  .share-btn { background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:9px 20px; border-radius:20px; font-size:14px; cursor:pointer; font-family:'Inter',sans-serif; }
-</style>
-</head>
-<body>
-<div class="page">
+  const html = `<div class="page">
 
   <div class="print-bar no-print">
-    <button class="print-btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
-    <button class="share-btn" onclick="if(navigator.share)navigator.share({title:'Laudo Técnico',text:document.title});else window.print()">📤 Compartilhar</button>
+    <button class="print-btn" onclick="imprimirLaudo()">🖨️ Imprimir / Salvar PDF</button>
+    <button class="voltar-btn" onclick="fecharLaudo()">← Voltar</button>
   </div>
 
   <div class="header">
@@ -779,7 +974,13 @@ function gerarPDF() {
       <div class="info-grid">
         <div class="info-item"><div class="info-label">Variedade(s)</div><div class="info-val">${d.variedade||'—'}</div></div>
         <div class="info-item"><div class="info-label">Área Avaliada</div><div class="info-val">${d.area||'—'}</div></div>
-        <div class="info-item" style="grid-column:span 2"><div class="info-label">Estágio Fenológico</div><div class="info-val">${d.estagio||'—'}</div></div>
+        ${infoItem('Talhão / Gleba', d.talhao)}
+        ${infoItem('Idade da Lavoura', d.idade)}
+        ${infoItem('Espaçamento', d.espacamento)}
+        ${infoItem('Irrigação', d.irrigacao)}
+        <div class="info-item"><div class="info-label">Estágio Fenológico</div><div class="info-val">${d.estagio||'—'}</div></div>
+        ${infoItem('Produtividade Estimada', d.produtividade)}
+        ${gpsLink ? `<div class="info-item" style="grid-column:span 2"><div class="info-label">Coordenadas GPS</div><div class="info-val">${gpsLink}</div></div>` : ''}
       </div>
     </div>
 
@@ -795,6 +996,7 @@ function gerarPDF() {
           <div class="status-val">${d.nutri||'—'}</div>
         </div>
       </div>
+      ${d.clima ? `<div class="obs-box" style="margin-top:8px;border-left-color:#185FA5"><strong>Solo / clima:</strong> ${d.clima}</div>` : ''}
       ${d.obsNutri ? `<div class="obs-box" style="margin-top:8px"><strong>Observação:</strong> ${d.obsNutri}</div>` : ''}
     </div>
 
@@ -803,6 +1005,8 @@ function gerarPDF() {
       ${d.pragas && d.pragas.length > 0 ? `<div class="praga-tags">${d.pragas.map(p=>`<span class="praga-tag">⚠️ ${p}</span>`).join('')}</div>` : '<p style="font-size:13px;color:#888">Nenhuma praga ou doença identificada</p>'}
       ${d.obsPragas ? `<div class="obs-box"><strong>Detalhe:</strong> ${d.obsPragas}</div>` : ''}
     </div>
+
+    ${fotosHTML}
 
     <div class="section">
       <div class="section-title"><div class="section-icon">✅</div> Recomendações Técnicas</div>
@@ -824,29 +1028,46 @@ function gerarPDF() {
       ${d.obsFinal ? `<div class="obs-box" style="margin-top:10px;border-left-color:#1D9E75">💬 ${d.obsFinal}</div>` : ''}
     </div>
 
+    <div class="section assinaturas">
+      <div class="assinatura"><div class="linha"></div><div class="ass-nome">${rt['rt-nome']||''}</div><div class="ass-info">${rt['rt-crea'] ? rt['rt-crea'] : 'Responsável técnico'}</div></div>
+      <div class="assinatura"><div class="linha"></div><div class="ass-nome">${d.produtor||''}</div><div class="ass-info">Produtor${d.fazenda ? ' · ' + d.fazenda : ''}</div></div>
+    </div>
+
   </div>
 
   <div class="footer">
     <div>
-      <div class="footer-name">Washington Cortes</div>
-      <div class="footer-title">Engenheiro Agrônomo</div>
+      <div class="footer-name">${rt['rt-nome']||''}</div>
+      <div class="footer-title">Engenheiro Agrônomo${rt['rt-crea'] ? ' · ' + rt['rt-crea'] : ''}</div>
+      <div class="footer-title">${[rt['rt-empresa'], rt['rt-tel']].filter(Boolean).join(' · ')}</div>
     </div>
     <div class="footer-date">Laudo emitido em<br>${dataFmt}</div>
   </div>
 
 </div>
-</body>
-</html>`;
+`;
 
-  // Abre em nova janela
-  const win = window.open('', '_blank');
-  if (win) {
-    win.document.write(html);
-    win.document.close();
-  } else {
-    toast('⚠️ Permita pop-ups no Safari para abrir o PDF');
-  }
+  let el = document.getElementById('laudo');
+  if (!el) { el = document.createElement('div'); el.id = 'laudo'; document.body.appendChild(el); }
+  el.innerHTML = html;
+  el.classList.add('aberto');
+  document.body.classList.add('imprimindo');
+  el.scrollTop = 0;
+  document.title = 'Laudo Técnico - ' + (d.produtor || '');
 }
+
+function imprimirLaudo() {
+  document.body.classList.add('imprimindo');
+  setTimeout(function(){ window.print(); }, 50);
+}
+
+function fecharLaudo() {
+  const el = document.getElementById('laudo');
+  if (el) el.classList.remove('aberto');
+  document.body.classList.remove('imprimindo');
+  document.title = tituloOriginal;
+}
+const tituloOriginal = document.title;
 
 function getStatusClass(v) {
   if (!v || v==='—') return 'status-neutro';
